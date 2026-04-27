@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — Flora Fusion</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="background:var(--cream)">
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="min-vh-100 d-flex" style="align-items:stretch">
+  <div class="d-none d-lg-flex col-lg-5" style="background:linear-gradient(135deg,#2a4a3a,var(--sage-dark));flex-direction:column;align-items:center;justify-content:center;padding:3rem;position:relative;overflow:hidden">
+    <div style="position:relative;text-align:center;color:white">
+      <div style="font-size:4rem;margin-bottom:1rem">🪴</div>
+      <h2 style="font-family:var(--font-display);font-size:2.5rem;font-weight:300;margin-bottom:0.5rem">Join the <span style="color:var(--terracotta-light);font-style:italic">Family</span></h2>
+      <p style="opacity:0.7;max-width:280px;margin:0 auto 2rem;font-size:0.9rem;line-height:1.7">Create your Flora Fusion account and get 10% off your first order. Plus exclusive access to rare plant drops!</p>
+      <div style="background:rgba(255,255,255,0.08);border-radius:var(--radius);padding:1.5rem;text-align:left;max-width:280px;margin:0 auto">
+        <div style="font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--sage-light);margin-bottom:1rem">New Member Benefits</div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem">
+          <div style="display:flex;align-items:center;gap:0.75rem;color:white;font-size:0.85rem">
+            <span style="font-size:1.1rem">🎁</span> 10% off your first order
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;color:white;font-size:0.85rem">
+            <span style="font-size:1.1rem">🌱</span> Weekly plant care tips
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;color:white;font-size:0.85rem">
+            <span style="font-size:1.1rem">⚡</span> Early access to new arrivals
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;color:white;font-size:0.85rem">
+            <span style="font-size:1.1rem">📦</span> Order tracking & history
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7 d-flex align-items-center justify-content-center p-4">
+    <div style="width:100%;max-width:480px">
+      <div class="d-lg-none text-center mb-4">
+        <a href="index.html" style="font-family:var(--font-display);font-size:1.8rem;color:var(--forest);font-weight:500">
+          Flora<span style="color:var(--terracotta);font-style:italic">Fusion</span>
+        </a>
+      </div>
+      <div class="form-card">
+        <h2 class="form-title">Create Account</h2>
+        <p class="form-subtitle">Join 15,000+ plant lovers. Free to sign up!</p>
+        <div id="registerAlert" class="alert d-none" role="alert"></div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="ff-label">First Name *</label>
+            <input type="text" class="ff-input" id="regFirstName" placeholder="Priya">
+          </div>
+          <div class="col-md-6">
+            <label class="ff-label">Last Name *</label>
+            <input type="text" class="ff-input" id="regLastName" placeholder="Sharma">
+          </div>
+          <div class="col-12">
+            <label class="ff-label">Email Address *</label>
+            <input type="email" class="ff-input" id="regEmail" placeholder="you@example.com">
+          </div>
+          <div class="col-12">
+            <label class="ff-label">Phone Number</label>
+            <input type="tel" class="ff-input" id="regPhone" placeholder="+91 98765 43210">
+          </div>
+          <div class="col-12">
+            <label class="ff-label">Password *</label>
+            <div style="position:relative">
+              <input type="password" class="ff-input" id="regPassword" placeholder="At least 8 characters" style="padding-right:2.5rem" oninput="checkPassword(this.value)">
+              <button onclick="togglePwd('regPassword',this)" style="position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mid-gray);cursor:pointer">
+                <i class="fa fa-eye"></i>
+              </button>
+            </div>
+            <div id="pwdStrength" style="height:4px;border-radius:2px;margin-top:0.4rem;background:var(--border);transition:all 0.3s">
+              <div id="pwdStrengthBar" style="height:100%;border-radius:2px;width:0%;transition:all 0.3s;background:var(--terracotta)"></div>
+            </div>
+            <span id="pwdStrengthText" style="font-size:0.7rem;color:var(--mid-gray)"></span>
+          </div>
+          <div class="col-12">
+            <label class="ff-label">Confirm Password *</label>
+            <input type="password" class="ff-input" id="regConfirm" placeholder="Re-enter password">
+          </div>
+          <div class="col-12">
+            <div class="d-flex align-items-start gap-2">
+              <input type="checkbox" id="agreeTerms" style="accent-color:var(--sage-dark);margin-top:3px">
+              <label for="agreeTerms" style="font-size:0.82rem;color:var(--mid-gray);cursor:pointer;line-height:1.5">
+                I agree to Flora Fusion's <a href="#" class="form-link" style="font-size:0.82rem">Terms of Service</a> and <a href="#" class="form-link" style="font-size:0.82rem">Privacy Policy</a>
+              </label>
+            </div>
+          </div>
+          <div class="col-12">
+            <button class="btn-primary-ff justify-content-center w-100" onclick="handleRegister()" id="registerBtn">
+              Create Account 🌱
+            </button>
+          </div>
+        </div>
+        <div class="divider-text"><span>or</span></div>
+        <p style="text-align:center;font-size:0.875rem;color:var(--mid-gray)">
+          Already have an account? <a href="login.html" class="form-link">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+function checkPassword(val) {
+  const bar = document.getElementById('pwdStrengthBar');
+  const text = document.getElementById('pwdStrengthText');
+  let score = 0;
+  if (val.length >= 8) score++;
+  if (/[A-Z]/.test(val)) score++;
+  if (/[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+  const pct = (score / 4) * 100;
+  bar.style.width = pct + '%';
+  if (score <= 1) { bar.style.background = '#e74c3c'; text.textContent = 'Weak'; }
+  else if (score === 2) { bar.style.background = '#f39c12'; text.textContent = 'Fair'; }
+  else if (score === 3) { bar.style.background = '#3498db'; text.textContent = 'Good'; }
+  else { bar.style.background = '#27ae60'; text.textContent = 'Strong'; }
+}
+
+function togglePwd(id, btn) {
+  const input = document.getElementById(id);
+  input.type = input.type === 'password' ? 'text' : 'password';
+  btn.querySelector('i').className = input.type === 'password' ? 'fa fa-eye' : 'fa fa-eye-slash';
+}
+
+function handleRegister() {
+  const firstName = document.getElementById('regFirstName').value.trim();
+  const lastName = document.getElementById('regLastName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const confirm = document.getElementById('regConfirm').value;
+  const agree = document.getElementById('agreeTerms').checked;
+  const btn = document.getElementById('registerBtn');
+  const alert = document.getElementById('registerAlert');
+
+  if (!firstName || !lastName || !email || !password) {
+    alert.className = 'alert alert-warning';
+    alert.textContent = 'Please fill in all required fields.';
+    return;
+  }
+  if (password !== confirm) {
+    alert.className = 'alert alert-danger';
+    alert.textContent = 'Passwords do not match.';
+    return;
+  }
+  if (password.length < 8) {
+    alert.className = 'alert alert-danger';
+    alert.textContent = 'Password must be at least 8 characters.';
+    return;
+  }
+  if (!agree) {
+    alert.className = 'alert alert-warning';
+    alert.textContent = 'Please agree to the Terms of Service.';
+    return;
+  }
+
+  btn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>Creating account...';
+  btn.disabled = true;
+
+  fetch(`${API_BASE}/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: `${firstName} ${lastName}`, email, password, phone })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.token) {
+      localStorage.setItem('ff_token', data.token);
+      localStorage.setItem('ff_user', JSON.stringify(data.user));
+      showToast('Account created! Welcome to Flora Fusion 🌿', 'success');
+      setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+    } else {
+      throw new Error(data.message || 'Registration failed');
+    }
+  })
+  .catch(err => {
+    alert.className = 'alert alert-danger';
+    alert.textContent = err.message;
+    btn.innerHTML = 'Create Account 🌱';
+    btn.disabled = false;
+  });
+}
+</script>
+</body>
+</html>

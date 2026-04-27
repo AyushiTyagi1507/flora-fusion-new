@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Flora Fusion</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="background:var(--cream)">
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="min-vh-100 d-flex" style="align-items:stretch">
+  <!-- Left Panel -->
+  <div class="d-none d-lg-flex col-lg-5" style="background:linear-gradient(135deg,var(--forest-deep),var(--forest));flex-direction:column;align-items:center;justify-content:center;padding:3rem;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;opacity:0.06;background-size:60px;background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 60%22><circle cx=%2230%22 cy=%2230%22 r=%221%22 fill=%22%23fff%22/></svg>')"></div>
+    <div style="position:relative;text-align:center;color:white">
+      <div style="font-size:4rem;margin-bottom:1rem">🌿</div>
+      <h2 style="font-family:var(--font-display);font-size:2.5rem;font-weight:300;margin-bottom:0.5rem">Flora<span style="color:var(--terracotta-light);font-style:italic">Fusion</span></h2>
+      <p style="opacity:0.7;max-width:280px;margin:0 auto 2rem;font-size:0.9rem;line-height:1.7">Welcome back! Your green sanctuary awaits. Browse hundreds of beautiful plants from the comfort of your home.</p>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;text-align:left;max-width:260px;margin:0 auto">
+        <div style="display:flex;align-items:center;gap:0.75rem;opacity:0.8;font-size:0.85rem"><i class="fa fa-check-circle" style="color:var(--sage-light)"></i> 200+ Premium Plant Varieties</div>
+        <div style="display:flex;align-items:center;gap:0.75rem;opacity:0.8;font-size:0.85rem"><i class="fa fa-check-circle" style="color:var(--sage-light)"></i> Free Delivery on ₹999+</div>
+        <div style="display:flex;align-items:center;gap:0.75rem;opacity:0.8;font-size:0.85rem"><i class="fa fa-check-circle" style="color:var(--sage-light)"></i> 30-Day Health Guarantee</div>
+      </div>
+    </div>
+  </div>
+  <!-- Right Panel -->
+  <div class="col-lg-7 d-flex align-items-center justify-content-center p-4">
+    <div style="width:100%;max-width:440px">
+      <div class="d-lg-none text-center mb-4">
+        <a href="index.html" style="font-family:var(--font-display);font-size:1.8rem;color:var(--forest);font-weight:500">
+          Flora<span style="color:var(--terracotta);font-style:italic">Fusion</span>
+        </a>
+      </div>
+      <div class="form-card">
+        <h2 class="form-title">Welcome Back</h2>
+        <p class="form-subtitle">Sign in to your Flora Fusion account</p>
+        <div id="loginAlert" class="alert d-none" role="alert"></div>
+        <div class="d-flex flex-column gap-3">
+          <div>
+            <label class="ff-label">Email Address</label>
+            <input type="email" class="ff-input" id="loginEmail" placeholder="you@example.com">
+          </div>
+          <div>
+            <label class="ff-label d-flex justify-content-between">
+              Password
+              <a href="#" class="form-link" style="font-size:0.75rem;font-weight:400">Forgot password?</a>
+            </label>
+            <div style="position:relative">
+              <input type="password" class="ff-input" id="loginPassword" placeholder="Enter your password" style="padding-right:2.5rem">
+              <button onclick="togglePassword('loginPassword',this)" style="position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mid-gray);cursor:pointer;font-size:0.9rem">
+                <i class="fa fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <input type="checkbox" id="rememberMe" style="accent-color:var(--sage-dark)">
+            <label for="rememberMe" style="font-size:0.85rem;color:var(--mid-gray);cursor:pointer">Remember me for 30 days</label>
+          </div>
+          <button class="btn-primary-ff justify-content-center" onclick="handleLogin()" id="loginBtn">
+            Sign In <i class="fa fa-arrow-right ms-1"></i>
+          </button>
+        </div>
+        <div class="divider-text"><span>or</span></div>
+        <p style="text-align:center;font-size:0.875rem;color:var(--mid-gray)">
+          Don't have an account? <a href="register.html" class="form-link">Create one free</a>
+        </p>
+      </div>
+      <p style="text-align:center;margin-top:1.5rem;font-size:0.75rem;color:var(--mid-gray)">
+        By signing in, you agree to our <a href="#" class="form-link" style="font-size:0.75rem">Terms of Service</a> and <a href="#" class="form-link" style="font-size:0.75rem">Privacy Policy</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+function handleLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const btn = document.getElementById('loginBtn');
+  const alert = document.getElementById('loginAlert');
+
+  if (!email || !password) {
+    alert.className = 'alert alert-warning';
+    alert.textContent = 'Please fill in all fields.';
+    return;
+  }
+
+  btn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>Signing in...';
+  btn.disabled = true;
+
+  fetch(`${API_BASE}/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.token) {
+      localStorage.setItem('ff_token', data.token);
+      localStorage.setItem('ff_user', JSON.stringify(data.user));
+      showToast('Welcome back, ' + data.user.name + '! 🌿', 'success');
+      setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+    } else {
+      throw new Error(data.message || 'Invalid credentials');
+    }
+  })
+  .catch(err => {
+    alert.className = 'alert alert-danger';
+    alert.textContent = err.message;
+    btn.innerHTML = 'Sign In <i class="fa fa-arrow-right ms-1"></i>';
+    btn.disabled = false;
+  });
+}
+
+function togglePassword(id, btn) {
+  const input = document.getElementById(id);
+  if (input.type === 'password') {
+    input.type = 'text';
+    btn.innerHTML = '<i class="fa fa-eye-slash"></i>';
+  } else {
+    input.type = 'password';
+    btn.innerHTML = '<i class="fa fa-eye"></i>';
+  }
+}
+
+// Allow Enter key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') handleLogin();
+});
+</script>
+</body>
+</html>

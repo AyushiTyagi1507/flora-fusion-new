@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flora Fusion — Bring Nature Home</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Page Loader -->
+<div class="page-loader" id="pageLoader">
+  <div class="text-center">
+    <div class="loader-plant">🌱</div>
+    <div style="font-family:var(--font-display);color:var(--forest);font-size:1.2rem;margin-top:0.5rem;">Flora Fusion</div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg" id="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Flora<span>Fusion</span></a>
+    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html?cat=plants">Plants</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html?cat=pots">Pots</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html?cat=accessories">Accessories</a></li>
+      </ul>
+      <div class="nav-icons d-flex align-items-center">
+        <button class="nav-icon-btn" onclick="window.location='shop.html'" title="Search">
+          <i class="fa fa-search"></i>
+        </button>
+        <button class="nav-icon-btn" id="navCartBtn" onclick="window.location='cart.html'" title="Cart">
+          <i class="fa fa-shopping-bag"></i>
+          <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+        </button>
+        <button class="nav-icon-btn" id="navUserBtn" onclick="handleUserNav()" title="Account">
+          <i class="fa fa-user"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6 hero-content">
+        <div class="hero-tag">
+          <i class="fa fa-leaf"></i>
+          Premium Plant Collection 2025
+        </div>
+        <h1>
+          Transform Your
+          <em>Living Space</em>
+        </h1>
+        <p class="hero-desc">
+          Discover our carefully curated collection of rare plants, artisan pots, and premium accessories.
+          Bring the serenity of nature into every corner of your home.
+        </p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="shop.html" class="btn-primary-ff">
+            <i class="fa fa-leaf"></i> Shop Now
+          </a>
+          <a href="shop.html?cat=plants" class="btn-outline-ff" style="border-color:rgba(255,255,255,0.4);color:white;">
+            Explore Plants
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num">200+</span>
+            <span class="hero-stat-label">Plant Species</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">15K+</span>
+            <span class="hero-stat-label">Happy Customers</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">4.9★</span>
+            <span class="hero-stat-label">Avg Rating</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 hero-img-wrap">
+        <div class="hero-img-frame">
+          <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?w=700&q=80" alt="Beautiful indoor plants">
+        </div>
+        <div class="hero-floating-card card-1">
+          <div class="floating-card-icon">🌿</div>
+          <span class="floating-card-label">Today's Pick</span>
+          <span class="floating-card-value">Monstera Deliciosa</span>
+        </div>
+        <div class="hero-floating-card card-2">
+          <div class="floating-card-icon">📦</div>
+          <span class="floating-card-label">Free Delivery</span>
+          <span class="floating-card-value">Orders ₹999+</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories-section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-eyebrow">Browse By</span>
+      <h2 class="section-title">Shop Our Collections</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" style="transition-delay:0.1s">
+        <a href="shop.html?cat=plants">
+          <div class="category-card">
+            <img src="https://images.unsplash.com/photo-1463936575829-25148e1db1b8?w=600&q=80" alt="Plants">
+            <div class="category-overlay">
+              <span class="category-tag">Breathe Life</span>
+              <div class="category-name">Plants</div>
+              <span class="category-count">80+ varieties</span>
+            </div>
+            <div class="category-arrow"><i class="fa fa-arrow-right"></i></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" style="transition-delay:0.2s">
+        <a href="shop.html?cat=pots">
+          <div class="category-card">
+            <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600&q=80" alt="Pots">
+            <div class="category-overlay">
+              <span class="category-tag">Style & Craft</span>
+              <div class="category-name">Pots & Planters</div>
+              <span class="category-count">60+ designs</span>
+            </div>
+            <div class="category-arrow"><i class="fa fa-arrow-right"></i></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" style="transition-delay:0.3s">
+        <a href="shop.html?cat=accessories">
+          <div class="category-card">
+            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80" alt="Accessories">
+            <div class="category-overlay">
+              <span class="category-tag">Complete Your Garden</span>
+              <div class="category-name">Accessories</div>
+              <span class="category-count">50+ items</span>
+            </div>
+            <div class="category-arrow"><i class="fa fa-arrow-right"></i></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- New Arrivals -->
+<section class="products-section" id="newArrivalsSection">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-5" data-aos="fade-up">
+      <div>
+        <span class="section-eyebrow">Just Arrived</span>
+        <h2 class="section-title mb-0">New Arrivals</h2>
+      </div>
+      <a href="shop.html" class="btn-outline-ff d-none d-md-inline-flex">View All <i class="fa fa-arrow-right ms-1"></i></a>
+    </div>
+    <div class="row g-4" id="newArrivalsGrid">
+      <!-- Loaded by JS -->
+      <div class="col-12 text-center py-5">
+        <div class="loader-plant" style="font-size:2rem">🌱</div>
+        <p style="color:var(--mid-gray);margin-top:0.5rem">Loading products...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Best Sellers -->
+<section class="products-section" style="background:var(--cream)">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-5" data-aos="fade-up">
+      <div>
+        <span class="section-eyebrow">Most Loved</span>
+        <h2 class="section-title mb-0">Best Sellers</h2>
+      </div>
+      <a href="shop.html" class="btn-outline-ff d-none d-md-inline-flex">View All <i class="fa fa-arrow-right ms-1"></i></a>
+    </div>
+    <div class="row g-4" id="bestSellersGrid">
+      <div class="col-12 text-center py-5">
+        <div class="loader-plant" style="font-size:2rem">🌱</div>
+        <p style="color:var(--mid-gray);margin-top:0.5rem">Loading products...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Brand Story -->
+<section class="brand-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-up">
+        <span class="brand-eyebrow">Our Story</span>
+        <h2 class="brand-title">Rooted in a <em>Passion</em> for Plants</h2>
+        <p class="brand-text">
+          Flora Fusion was born from a simple belief — that living with plants makes life richer, calmer, and more beautiful.
+          Founded in 2018, we've spent years sourcing the finest plants from sustainable nurseries across India.
+        </p>
+        <p class="brand-text">
+          Every plant in our collection is hand-selected by our botanist team, ensuring you receive only the healthiest, most vibrant specimens.
+          We pair them with artisan pots crafted by local potters, creating perfect homes for your green companions.
+        </p>
+        <ul class="brand-features">
+          <li><i class="fa fa-check"></i> Sustainably sourced from certified nurseries</li>
+          <li><i class="fa fa-check"></i> Expert care guide with every purchase</li>
+          <li><i class="fa fa-check"></i> 30-day plant health guarantee</li>
+          <li><i class="fa fa-check"></i> Free repotting service in Gurugram & Delhi</li>
+          <li><i class="fa fa-check"></i> Supporting 50+ local artisan potters</li>
+        </ul>
+        <a href="shop.html" class="btn-primary-ff mt-2" style="background:var(--terracotta)">
+          Discover Our Story <i class="fa fa-arrow-right ms-1"></i>
+        </a>
+      </div>
+      <div class="col-lg-6" data-aos="fade-up" style="transition-delay:0.2s">
+        <div class="brand-img-collage">
+          <div class="collage-img collage-img-1">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=600&q=80" alt="Plant nursery">
+          </div>
+          <div class="collage-img collage-img-2">
+            <img src="https://images.unsplash.com/photo-1526565782131-a3deb1dfd8c7?w=400&q=80" alt="Artisan pots">
+          </div>
+          <div class="collage-badge">
+            <span class="collage-badge-num">7</span>
+            <span class="collage-badge-text">Years of Excellence</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-eyebrow">Voices of Joy</span>
+      <h2 class="section-title">What Our Customers Say</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4" data-aos="fade-up" style="transition-delay:0.1s">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"My Monstera from Flora Fusion is absolutely thriving! The plant arrived perfectly packaged with a detailed care guide. Will definitely be ordering again."</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/60?img=1" alt="Priya" class="testimonial-avatar">
+            <div>
+              <div class="testimonial-name">Priya Sharma</div>
+              <div class="testimonial-location">New Delhi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4" data-aos="fade-up" style="transition-delay:0.2s">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The terracotta pot collection is stunning. Each piece has such character and craftsmanship. My living room has been transformed completely!"</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/60?img=12" alt="Rohan" class="testimonial-avatar">
+            <div>
+              <div class="testimonial-name">Rohan Mehta</div>
+              <div class="testimonial-location">Mumbai</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4" data-aos="fade-up" style="transition-delay:0.3s">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Incredible customer service! They replaced my plant without any hassle when it didn't survive the first week. Truly a brand that cares."</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/60?img=25" alt="Ananya" class="testimonial-avatar">
+            <div>
+              <div class="testimonial-name">Ananya Patel</div>
+              <div class="testimonial-location">Bengaluru</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter-section text-center">
+  <div class="container">
+    <span class="section-eyebrow" style="color:var(--sage-light)">Stay Green</span>
+    <h2 class="newsletter-title">Plant Care Tips & Exclusive Offers</h2>
+    <p class="newsletter-desc">Join 12,000+ plant lovers. Get weekly care tips, first access to new arrivals & 10% off your first order.</p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" id="newsletterEmail" placeholder="Enter your email address...">
+      <button class="newsletter-btn" onclick="subscribeNewsletter()">Subscribe <i class="fa fa-arrow-right ms-1"></i></button>
+    </div>
+    <p style="color:rgba(255,255,255,0.4);font-size:0.75rem;margin-top:1rem">No spam, ever. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">Flora<span>Fusion</span></div>
+        <p class="footer-tagline">Bringing the beauty of nature into your home with premium plants, artisan pots, and expert care. Rooted in passion, growing with love.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-pinterest"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6 class="footer-heading">Shop</h6>
+        <ul class="footer-links">
+          <li><a href="shop.html?cat=plants">All Plants</a></li>
+          <li><a href="shop.html?cat=pots">Pots & Planters</a></li>
+          <li><a href="shop.html?cat=accessories">Accessories</a></li>
+          <li><a href="shop.html?sort=new">New Arrivals</a></li>
+          <li><a href="shop.html?sort=popular">Best Sellers</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6 class="footer-heading">Help</h6>
+        <ul class="footer-links">
+          <li><a href="#">Plant Care Guide</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="footer-heading">Contact Us</h6>
+        <ul class="footer-contact">
+          <li><i class="fa fa-map-marker-alt"></i> B-42, Sector 18, Gurugram, Haryana 122015</li>
+          <li><i class="fa fa-phone"></i> +91 98765 43210</li>
+          <li><i class="fa fa-envelope"></i> hello@florafusion.in</li>
+          <li><i class="fa fa-clock"></i> Mon–Sat: 9am – 7pm IST</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-bottom-text">© 2025 Flora Fusion. All rights reserved. Made with 🌿 in India</span>
+      <div class="footer-payments">
+        <span class="payment-icon">UPI</span>
+        <span class="payment-icon">VISA</span>
+        <span class="payment-icon">MC</span>
+        <span class="payment-icon">RZP</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

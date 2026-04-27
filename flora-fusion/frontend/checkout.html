@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Flora Fusion</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="toast-container" id="toastContainer"></div>
+
+<nav class="navbar navbar-expand-lg" id="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Flora<span>Fusion</span></a>
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <span style="font-size:0.8rem;color:var(--mid-gray)"><i class="fa fa-lock me-1"></i>Secure Checkout</span>
+    </div>
+  </div>
+</nav>
+
+<div class="shop-header">
+  <div class="container">
+    <h1>Checkout</h1>
+    <p style="color:var(--mid-gray);margin-top:0.5rem">Complete your order securely</p>
+  </div>
+</div>
+
+<section class="form-section">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Left: Form -->
+      <div class="col-lg-7">
+        <!-- Contact -->
+        <div class="form-card mb-4">
+          <h5 class="form-title mb-1" style="font-size:1.4rem">Contact Information</h5>
+          <p class="form-subtitle">We'll send your order confirmation here</p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="ff-label">First Name *</label>
+              <input type="text" class="ff-input" id="firstName" placeholder="Priya">
+            </div>
+            <div class="col-md-6">
+              <label class="ff-label">Last Name *</label>
+              <input type="text" class="ff-input" id="lastName" placeholder="Sharma">
+            </div>
+            <div class="col-12">
+              <label class="ff-label">Email Address *</label>
+              <input type="email" class="ff-input" id="email" placeholder="priya@example.com">
+            </div>
+            <div class="col-12">
+              <label class="ff-label">Phone Number *</label>
+              <input type="tel" class="ff-input" id="phone" placeholder="+91 98765 43210">
+            </div>
+          </div>
+        </div>
+        <!-- Address -->
+        <div class="form-card mb-4">
+          <h5 class="form-title mb-1" style="font-size:1.4rem">Shipping Address</h5>
+          <p class="form-subtitle">Where should we deliver?</p>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="ff-label">Street Address *</label>
+              <input type="text" class="ff-input" id="address" placeholder="House/Flat No, Street Name">
+            </div>
+            <div class="col-12">
+              <label class="ff-label">Landmark (optional)</label>
+              <input type="text" class="ff-input" id="landmark" placeholder="Near...">
+            </div>
+            <div class="col-md-4">
+              <label class="ff-label">City *</label>
+              <input type="text" class="ff-input" id="city" placeholder="Gurugram">
+            </div>
+            <div class="col-md-4">
+              <label class="ff-label">State *</label>
+              <select class="ff-select" id="state">
+                <option>Haryana</option>
+                <option>Delhi</option>
+                <option>Maharashtra</option>
+                <option>Karnataka</option>
+                <option>Tamil Nadu</option>
+                <option>Telangana</option>
+                <option>Gujarat</option>
+                <option>Rajasthan</option>
+                <option>Uttar Pradesh</option>
+                <option>West Bengal</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="ff-label">PIN Code *</label>
+              <input type="text" class="ff-input" id="pincode" placeholder="122018" maxlength="6">
+            </div>
+          </div>
+        </div>
+        <!-- Payment -->
+        <div class="form-card">
+          <h5 class="form-title mb-1" style="font-size:1.4rem">Payment Method</h5>
+          <p class="form-subtitle">Choose how you'd like to pay</p>
+          <div class="d-flex flex-column gap-2" id="paymentOptions">
+            <label class="d-flex align-items-center gap-3 p-3 rounded" style="border:2px solid var(--sage);cursor:pointer;background:rgba(122,158,126,0.06)">
+              <input type="radio" name="payment" value="razorpay" checked style="accent-color:var(--sage-dark)">
+              <span style="font-size:1.2rem">⚡</span>
+              <div>
+                <div style="font-weight:600;font-size:0.9rem">Razorpay</div>
+                <div style="font-size:0.75rem;color:var(--mid-gray)">UPI, Cards, Net Banking, Wallets</div>
+              </div>
+            </label>
+            <label class="d-flex align-items-center gap-3 p-3 rounded" style="border:1.5px solid var(--border);cursor:pointer">
+              <input type="radio" name="payment" value="cod" style="accent-color:var(--sage-dark)">
+              <span style="font-size:1.2rem">💵</span>
+              <div>
+                <div style="font-weight:600;font-size:0.9rem">Cash on Delivery</div>
+                <div style="font-size:0.75rem;color:var(--mid-gray)">Pay when your order arrives</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+      <!-- Right: Order Summary -->
+      <div class="col-lg-5">
+        <div class="cart-summary" style="position:sticky;top:100px">
+          <h4 class="cart-summary-title">Order Summary</h4>
+          <div id="checkoutItems" style="max-height:300px;overflow-y:auto;margin-bottom:1rem">
+            <!-- Items loaded by JS -->
+          </div>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="checkoutSubtotal">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span id="checkoutShipping">Free</span>
+          </div>
+          <div class="summary-row">
+            <span>Tax (5% GST)</span>
+            <span id="checkoutTax">₹0</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="checkoutTotal">₹0</span>
+          </div>
+          <button class="btn-primary-ff w-100 justify-content-center mt-4" onclick="placeOrder()" style="font-size:0.9rem;padding:1rem">
+            <i class="fa fa-lock me-2"></i>Place Order Securely
+          </button>
+          <div class="text-center mt-3">
+            <small style="color:var(--mid-gray);font-size:0.75rem">
+              <i class="fa fa-shield-alt me-1" style="color:var(--sage)"></i>
+              256-bit SSL encrypted. Your data is safe.
+            </small>
+          </div>
+          <div class="d-flex gap-2 justify-content-center mt-3">
+            <span class="payment-icon" style="background:var(--cream);color:var(--charcoal)">UPI</span>
+            <span class="payment-icon" style="background:var(--cream);color:var(--charcoal)">VISA</span>
+            <span class="payment-icon" style="background:var(--cream);color:var(--charcoal)">MC</span>
+            <span class="payment-icon" style="background:var(--cream);color:var(--charcoal)">RZP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Order Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:var(--radius);border:none;padding:2rem;text-align:center">
+      <div style="font-size:4rem;margin-bottom:1rem">🎉</div>
+      <h3 style="font-family:var(--font-display);color:var(--forest);font-size:2rem;margin-bottom:0.5rem">Order Placed!</h3>
+      <p style="color:var(--mid-gray);margin-bottom:0.5rem">Your order has been confirmed.</p>
+      <p style="font-size:0.9rem;color:var(--mid-gray);margin-bottom:2rem">Order ID: <strong id="orderId" style="color:var(--forest)"></strong></p>
+      <p style="font-size:0.85rem;color:var(--mid-gray);margin-bottom:2rem">We'll send a confirmation to your email. Your plants are being prepared with love! 🌿</p>
+      <a href="index.html" class="btn-primary-ff justify-content-center" style="display:flex">Continue Shopping</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>
